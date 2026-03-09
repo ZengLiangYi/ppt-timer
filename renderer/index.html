@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPT Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Title bar / drag area -->
+    <div id="titlebar">
+      <span class="titlebar-label">TIMER</span>
+      <button id="btn-close" class="btn-icon">&times;</button>
+    </div>
+
+    <!-- LCD Display -->
+    <div id="lcd-display">
+      <div class="scanlines"></div>
+      <div class="lcd-digits-wrapper">
+        <span class="lcd-shadow">88:88</span>
+        <span id="lcd-time" class="lcd-time">00:00</span>
+      </div>
+    </div>
+
+    <!-- LED Progress Bar -->
+    <div id="led-bar"></div>
+
+    <!-- Controls -->
+    <div id="controls">
+      <button id="btn-playpause" class="btn-ctrl" title="开始/暂停">&#9654;</button>
+      <button id="btn-reset" class="btn-ctrl" title="重置">&#8634;</button>
+    </div>
+
+    <!-- Preset Buttons -->
+    <div id="presets">
+      <button class="btn-preset" data-minutes="1">01</button>
+      <button class="btn-preset" data-minutes="3">03</button>
+      <button class="btn-preset" data-minutes="5">05</button>
+      <button class="btn-preset" data-minutes="8">08</button>
+      <button class="btn-preset" data-minutes="15">15</button>
+      <button id="btn-custom" class="btn-preset btn-add" title="自定义时间">+</button>
+    </div>
+
+    <!-- Custom time input overlay -->
+    <div id="custom-overlay" class="hidden">
+      <div class="custom-dialog">
+        <label class="custom-label">MIN</label>
+        <input id="custom-input" type="number" min="1" max="999" placeholder="00" />
+        <div class="custom-actions">
+          <button id="custom-ok" class="btn-ctrl">OK</button>
+          <button id="custom-cancel" class="btn-ctrl">&#10005;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
